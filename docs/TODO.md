@@ -1,4 +1,8 @@
-# TODO
+# TODO (retired)
+
+Retired on 2026-12-02. Every Open and Waiting row below moved to the owner's project board, where tasks that need a person are marked **Who = Me**. Code work stays in [GitHub issues](https://github.com/Unionindesign/SkedgeLife/issues). The table is kept as history; don't add rows.
+
+---
 
 Things that need a person, not code: accounts to create, decisions to make, conversations to have. Code work lives in [GitHub issues](https://github.com/Unionindesign/SkedgeLife/issues); this list links to them where one exists.
 
