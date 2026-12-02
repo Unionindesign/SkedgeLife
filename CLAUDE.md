@@ -6,31 +6,33 @@ Instructions for Claude Code (or any other AI assistant) working in this repo. R
 
 SkedgeLife is a mobile-first mini-site and scheduling app for independent instructors (yoga teachers to start), built as an npm workspaces monorepo: an Expo app, a Next.js public site (not yet built), a shared `packages/` layer, and a local-first Supabase backend. See [README.md](README.md) for the product, and [docs/](docs/) for the full plan.
 
+## Shared rules
+
+The general working rules for the user's personal projects (pull requests, planning, docs system, security, model selection) live in a private repo, [workbench/rules](https://github.com/Unionindesign/workbench/blob/main/rules/). Local sessions load them through `~/Projects/CLAUDE.md`. This repo's rules below add to them and win where they disagree.
+
+**Essentials, for sessions that can't see workbench** (Claude Code on the web or phone only sees this repo): one feature branch and one PR per piece of work, never code straight to `main`; small docs updates go straight to `main` when the user asks; for features and milestones, an uncommitted plan the user approves first; run CI's checks locally before pushing; the security rules below.
+
 ## Where things live
 
-Check these before starting anything — most "is this decided yet / has this been done" questions are already answered here:
+Check these before starting anything. Most "is this decided yet / has this been done" questions are already answered here:
 
-- **[GitHub issues & milestones](https://github.com/Unionindesign/SkedgeLife/issues)** — what to build, and in what order. Run `gh pr list` and `gh issue list` before starting new work.
-- **[docs/CHANGELOG.md](docs/CHANGELOG.md)** — what's shipped, session by session. Add a short entry every session/commit.
-- **[docs/DECISIONS.md](docs/DECISIONS.md)** — decisions made and why. Check here before treating an open question as unresolved.
-- **[docs/TODO.md](docs/TODO.md)** — things that need the user: accounts, decisions, follow-ups. Keep it current; don't let it drift from what's actually done.
-- **[docs/rules/](docs/rules/)** — detailed working rules, linked below. When something here starts needing more than a couple of sentences, move it into a rule file instead of letting this file grow.
+- **[GitHub issues & milestones](https://github.com/Unionindesign/SkedgeLife/issues)**: what to build, and in what order.
+- **[Personal projects board](https://github.com/users/Unionindesign/projects/1)**: every task, including things that need the user (accounts, decisions, `npx supabase db push` after a merge), labelled **Who = Me**. `docs/TODO.md` is retired and points there.
+- **Merged PRs and `git log`**: what was done. `docs/CHANGELOG.md` is retired (history only, up to 2026-10-18).
+- **[docs/DECISIONS.md](docs/DECISIONS.md)**: decisions made and why. Check here before treating an open question as unresolved.
+- **[docs/rules/](docs/rules/)**: this repo's working rules, linked below. When something here starts needing more than a couple of sentences, move it into a rule file instead of letting this file grow.
 
 ## Start of a new session
 
-1. `git status` and `git branch --show-current` — check for uncommitted work or an open feature branch before doing anything else.
-2. `gh pr list` — if a PR is already open, that's the work in progress. Start something new on top of it only as a deliberate stack (see the pull request rules).
-3. Skim the top of `docs/CHANGELOG.md` and the `Open`/`In progress` rows in `docs/TODO.md`.
-4. Pick up the next issue, or ask the user which one.
+The shared steps (git status, open PRs, recent merges, the board's SkedgeLife items), then pick up the next issue or ask the user which one. If a PR is already open, that's the work in progress: start something new on top of it only as a deliberate stack.
 
-## Working rules
+## Working rules (this repo)
 
-- **[docs/rules/pull-requests.md](docs/rules/pull-requests.md)** — one feature branch per piece of work, stacking with care, never pushing feature work to `main`, and what to run before pushing.
-- **[docs/rules/model-selection.md](docs/rules/model-selection.md)** — when to suggest the user switch models.
-- **[docs/rules/time.md](docs/rules/time.md)** — UTC `timestamptz` for moments, an IANA zone on every event, ISO 8601 with `Z` on the wire, local display only at the edge.
-- **[docs/rules/database.md](docs/rules/database.md)** — migrations, row-level security, where queries live, and leaving the hosted project to the user.
-- **[docs/rules/code.md](docs/rules/code.md)** — patterns already used in the mobile app.
-- **[docs/rules/milestones.md](docs/rules/milestones.md)** — the workflow: an uncommitted plan the user reviews, then on greenlight one feature branch and one PR with everything (plan, database, backend, frontend, docs).
+- **[docs/rules/pull-requests.md](docs/rules/pull-requests.md)**: the checks to run before pushing, and the PR description.
+- **[docs/rules/milestones.md](docs/rules/milestones.md)**: what a plan here covers, and the "on the phone" checklist.
+- **[docs/rules/time.md](docs/rules/time.md)**: UTC `timestamptz` for moments, an IANA zone on every event, ISO 8601 with `Z` on the wire, local display only at the edge.
+- **[docs/rules/database.md](docs/rules/database.md)**: migrations, row-level security, where queries live, and leaving the hosted project to the user.
+- **[docs/rules/code.md](docs/rules/code.md)**: patterns already used in the mobile app.
 
 ## Security (non-negotiable)
 

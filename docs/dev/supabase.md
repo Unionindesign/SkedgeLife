@@ -14,7 +14,7 @@ The example file points at the local stack, which works for `npm run web` on the
 
 The app shows the signed-in user's own profile. Locally, log in with the seed account below to see a full profile, or sign up to see a brand-new one. Email confirmation is off, so sign-up logs you straight in.
 
-For the hosted project, turn **Confirm email** off in the dashboard (Authentication → Sign In / Providers → Email) and set the minimum password length to 8. Otherwise hosted sign-ups wait for a confirmation email (see `docs/TODO.md`).
+For the hosted project, turn **Confirm email** off in the dashboard (Authentication → Sign In / Providers → Email) and set the minimum password length to 8. Otherwise hosted sign-ups wait for a confirmation email (a **Who = Me** item on the board).
 
 ## Everyday commands
 

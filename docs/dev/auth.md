@@ -29,7 +29,7 @@ Rules such as handle format, reserved words, and minimum password length stay in
 Links in auth emails (confirmation, password reset, later passwordless codes) send people back to an allowed URL.
 
 - **Local:** `supabase/config.toml` sets `site_url` to the Next.js dev server (`http://localhost:3000`) and allows any path under `localhost:3000` and `127.0.0.1:3000`.
-- **Hosted:** set in the dashboard under Authentication → URL Configuration once the website has an address (`https://skedgelife.com`). There's a row in `docs/TODO.md`.
+- **Hosted:** set in the dashboard under Authentication → URL Configuration once the website has an address (`https://skedgelife.com`). There's a **Who = Me** item on the board.
 - **Mobile:** email confirmation is off until launch, so the app doesn't handle email links yet. When it does, it needs a deep link scheme (for example `skedgelife://`) added to the allowed list.
 
 ## When the web app is built (#19)

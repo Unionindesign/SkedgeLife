@@ -1,4 +1,8 @@
-# Changelog
+# Changelog (retired)
+
+Retired on 2026-12-02: no new entries. What changed now lives in **merged PRs** (`gh pr list --state merged`) and `git log`; why lives in [DECISIONS.md](DECISIONS.md). A file every branch edits at the top kept causing merge conflicts. The entries below are history.
+
+---
 
 A short entry for each working session. Newest first. Decision rationale goes in `docs/DECISIONS.md`; this file just records what changed.
 
